@@ -1,20 +1,43 @@
 import { useState, useRef } from "react";
 
-const API_URL = "https://api.anthropic.com/v1/messages ";
+// Configure your custom API endpoint here
+const CUSTOM_API_URL = "/api/chat"; // Change this to your custom API endpoint
 
-const callClaude = async (messages: any[], system = "", useSearch = false) => {
-  const body: any = {
-    model: "claude-sonnet-4-20250514",
-    max_tokens: 1000,
-    system,
+interface ChatMessage {
+  role: string;
+  content: string | Array<{ type: string; text?: string; source?: any }>;
+}
+
+interface ChatRequestBody {
+  messages: ChatMessage[];
+  system?: string;
+  max_tokens?: number;
+  useSearch?: boolean;
+  model?: string;
+}
+
+interface ChatResponse {
+  content: Array<{ type: string; text: string }>;
+}
+
+const callCustomAPI = async (messages: ChatMessage[], system = "", useSearch = false): Promise<ChatResponse> => {
+  const body: ChatRequestBody = {
     messages,
+    system,
+    max_tokens: 1000,
+    useSearch,
   };
-  if (useSearch) body.tools = [{ type: "web_search_20250305", name: "web_search" }];
-  const res = await fetch(API_URL, {
+  
+  const res = await fetch(CUSTOM_API_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
+  
+  if (!res.ok) {
+    throw new Error(`API request failed with status ${res.status}`);
+  }
+  
   return res.json();
 };
 
@@ -101,7 +124,7 @@ export default function App() {
       const b64 = e.target?.result?.toString().split(",")[1];
       if (!b64) return;
       try {
-        const data = await callClaude([{
+        const data = await callCustomAPI([{
           role: "user",
           content: [
             { type: "document", source: { type: "base64", media_type: "application/pdf", data: b64 } },
@@ -130,7 +153,7 @@ Return ONLY a JSON array (no markdown, no backticks):
 [{"id":1,"title":"...","company":"...","location":"...","salary":"... or null","requirements":["req1","req2","req3"],"url":"...","type":"Full-time","posted":"3 days ago"}]
 requirements: 3–5 key skills. posted: human-readable relative date (e.g. "today", "2 days ago", "1 week ago").`;
 
-      const data = await callClaude(
+      const data = await callCustomAPI(
         [{ role: "user", content: prompt }],
         "You are a job search assistant. Return valid JSON arrays only. No markdown, no backticks, no commentary.",
         true
@@ -165,7 +188,7 @@ Requirements: ${job.requirements.join(", ")}
 
 score = 0–100 integer. strengths = skills candidate has that match JD. gaps = required skills missing. suggestions = 2–3 actionable next steps.`;
 
-      const data = await callClaude(
+      const data = await callCustomAPI(
         [{ role: "user", content: prompt }],
         "You are a career coach. Return only valid JSON, no markdown, no commentary."
       );

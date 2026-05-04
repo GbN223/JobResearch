@@ -1,69 +1,75 @@
-```
+```gitignore
 # Dependencies
 node_modules/
+
+# Build outputs
+dist/
+build/
+target/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.ENV
+.python-version
+
+# Logs
+*.log
 
 # Environment variables
 .env
 .env.local
 *.env.*
 
-# IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Logs
-*.log
-
-# Build artifacts
-dist/
-build/
-*.js.map
-*.tsbuildinfo
-
-# Temporary files
-*.tmp
-*.temp
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# Python cache (if Python project detected)
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
 # Coverage reports
 coverage/
 htmlcov/
 .coverage
 
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
 # Testing
-.nyc_output/
-.mypy_cache/
 .pytest_cache/
-.tox/
+.mypy_cache/
+.nyc_output/
+coverage/
 
-# Node.js
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Compiled binaries
-*.exe
-*.dll
-*.so
-*.dylib
-
-# Compressed archives
+# Compressed files
 *.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
 *.tar.gz
 *.tar.bz2
 *.tar.xz
-*.7z
-*.rar
-*.gz
+*.tar.zst
 ```
